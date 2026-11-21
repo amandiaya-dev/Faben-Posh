@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.img-container {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f2e8e5 0%, #e67e22 100%);
+}
+
+.img-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+.img-container.loaded::before {
+  display: none;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.product-img {
+  transition: opacity 0.3s ease-in-out;
+  opacity: 0;
+}
+
+.product-img.loaded {
+  opacity: 1;
+}
