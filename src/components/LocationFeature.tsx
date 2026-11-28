@@ -32,15 +32,29 @@ export default function LocationFeature() {
               </div>
             </div>
             <div className="flex items-start gap-4">
-              <div className="bg-brand-100 p-3 rounded-full text-brand-600 shrink-0">
-                <Phone className="w-6 h-6" />
+            <div className="bg-brand-100 p-3 rounded-full text-brand-600 shrink-0">
+           <Phone className="w-6 h-6" />
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 text-lg">Contact</h3>
-                <p className="text-gray-600 mt-1">+233 24 412 3456</p>
-              </div>
-            </div>
-          </div>
+            <div>
+         <h3 className="font-semibold text-gray-900 text-lg">Contact Us</h3>
+         <div className="mt-2 space-y-1">
+          <a 
+        href={`tel:${import.meta.env.VITE_WHATSAPP_PRIMARY}`}
+        className="block text-gray-600 hover:text-brand-600 transition-colors text-sm"
+       >
+        📞 Primary: {import.meta.env.VITE_WHATSAPP_PRIMARY}
+         </a>
+        <a 
+        href={`tel:${import.meta.env.VITE_WHATSAPP_BACKUP}`}
+        className="block text-gray-600 hover:text-brand-600 transition-colors text-sm"
+       >
+        📱 Backup: {import.meta.env.VITE_WHATSAPP_BACKUP}
+        </a>
+        </div>
+    </div>
+
+  </div>
+</div>
           <div className="rounded-xl overflow-hidden shadow-sm border border-gray-200 h-80 md:h-[400px] w-full bg-gray-200">
             <iframe
               src={mapEmbedUrl}
