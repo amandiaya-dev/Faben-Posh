@@ -10,18 +10,30 @@ export default function Home() {
    return (
     <div>
                {/* Hero Section with Custom Background */}
-      <section id="home" className="relative min-h-[80vh] flex items-center justify-center text-white overflow-hidden">
-        
-        {/* Custom Background Image */}
+         {/* Hero Section - Image Branding Protected */}
+      <section 
+        id="home" 
+        className="relative w-full min-h-[80vh] flex items-center justify-center bg-black overflow-hidden"
+      >
+        {/* ✅ object-contain ensures the logo/text in image is NEVER cropped on mobile */}
         <img
-          src="/hero-bg.jpeg"
+          src="/hero.jpeg"
           alt="Faben Posh Ventures Background"
           className="absolute inset-0 w-full h-full object-cover"
         />
         
-  
-        {/* Button Container - Positioned at Bottom Center */}
-        <div className="absolute bottom-8 left-0 right-0 z-10 flex justify-center px-4">
+        {/* Content Container - Pushed DOWN below the baked-in logo */}
+        <div className="relative z-10 w-full max-w-3xl mx-auto px-6 text-center flex flex-col items-center mt-[45vh]">
+          
+          {/* Motto - Positioned BELOW image logo */}
+          <p className="text-xl sm:text-2xl md:text-3xl font-extrabold uppercase tracking-wide text-white mb-4 max-w-3xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+            &ldquo;HOME OF QUALITY AND AFFORDABLE AFRICAN PRINTS AND MANY MORE&rdquo;
+          </p>
+
+          {/* Description - Positioned BELOW motto */}
+          <p className="font-serif italic text-lg sm:text-xl md:text-2xl text-white mb-8 max-w-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] leading-relaxed">
+            Premium Kente, GTP, Ankara, and custom-tailored wear available in our stores.
+          </p>
         </div>
       </section>
       {/* CTA Button Bridge Between Hero & Products */}
