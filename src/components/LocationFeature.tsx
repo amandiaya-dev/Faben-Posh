@@ -55,7 +55,7 @@ export default function LocationFeature() {
               className="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors text-sm font-medium"
             >
               <Phone className="w-4 h-4" />
-              <span>Hotline: {import.meta.env.VITE_WHATSAPP_BACKUP}</span>
+              <span>Hotline: {import.meta.env.VITE_HOTLINE}</span>
             </a>
           </div>
     </div>
