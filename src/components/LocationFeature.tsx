@@ -1,4 +1,4 @@
-import { MapPin, Clock, Phone } from 'lucide-react';
+import { MapPin, Clock, Phone, MessageCircle } from 'lucide-react';
 
 export default function LocationFeature() {
   const location = import.meta.env.VITE_STORE_LOCATION || 'Bortianor, Accra, Ghana';
@@ -37,20 +37,27 @@ export default function LocationFeature() {
               </div>
             <div>
          <h3 className="font-semibold text-gray-900 text-lg">Contact Us</h3>
-         <div className="mt-2 space-y-1">
-          <a 
-        href={`tel:${import.meta.env.VITE_WHATSAPP_PRIMARY}`}
-        className="block text-gray-600 hover:text-brand-600 transition-colors text-sm"
-       >
-        📞 Primary: {import.meta.env.VITE_WHATSAPP_PRIMARY}
-         </a>
-        <a 
-        href={`tel:${import.meta.env.VITE_WHATSAPP_BACKUP}`}
-        className="block text-gray-600 hover:text-brand-600 transition-colors text-sm"
-       >
-        📱 Backup: {import.meta.env.VITE_WHATSAPP_BACKUP}
-        </a>
-        </div>
+                   <div className="mt-2 space-y-2">
+            {/* WhatsApp Link */}
+            <a 
+              href={`https://wa.me/${import.meta.env.VITE_WHATSAPP_PRIMARY}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-gray-600 hover:text-green-600 transition-colors text-sm font-medium"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp: {import.meta.env.VITE_WHATSAPP_PRIMARY}</span>
+            </a>
+            
+            {/* Hotline Link */}
+            <a 
+              href={`tel:${import.meta.env.VITE_WHATSAPP_BACKUP}`}
+              className="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors text-sm font-medium"
+            >
+              <Phone className="w-4 h-4" />
+              <span>Hotline: {import.meta.env.VITE_WHATSAPP_BACKUP}</span>
+            </a>
+          </div>
     </div>
 
   </div>

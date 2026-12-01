@@ -17,7 +17,7 @@ export const generateWhatsAppLink = (
 export const generateGeneralWhatsAppLink = (isBackup: boolean = false): string => {
   const number = isBackup 
     ? (import.meta.env.VITE_WHATSAPP_BACKUP || '233240741400')
-    : (import.meta.env.VITE_WHATSAPP_PRIMARY || '233594936616');
+    : (import.meta.env.VITE_WHATSAPP_PRIMARY || '233548355503');
     
   const cleanNumber = number.replace(/\D/g, '');
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent("Hello Faben Posh Ventures, I have a question about your fabrics.")}`;

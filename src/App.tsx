@@ -58,60 +58,28 @@ function Navbar() {
   );
 }
 function FloatingWhatsApp() {
-  const [showOptions, setShowOptions] = useState(false);
+  // Generate the direct WhatsApp link using the primary number
+  const whatsappLink = generateGeneralWhatsAppLink(false);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-      {/* Options Menu */}
-      {showOptions && (
-        <div className="bg-white rounded-xl shadow-xl border border-gray-100 p-3 mb-2 animate-in fade-in slide-in-from-bottom-2 duration-200 min-w-[180px]">
-          <p className="text-xs font-semibold text-gray-500 mb-2 px-1">Contact Owner:</p>
-          
-          <a 
-            href={generateGeneralWhatsAppLink(false)}
-            target="_blank" rel="noopener noreferrer"
-            onClick={() => setShowOptions(false)}
-            className="flex items-center gap-3 px-4 py-2 hover:bg-green-50 rounded-lg transition-colors w-full"
-          >
-            <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-            <div className="text-left">
-              <span className="block text-sm font-medium text-gray-700">Primary Line</span>
-              <span className="block text-[10px] text-gray-400">{import.meta.env.VITE_WHATSAPP_PRIMARY}</span>
-            </div>
-          </a>
-          
-          <a 
-            href={generateGeneralWhatsAppLink(true)}
-            target="_blank" rel="noopener noreferrer"
-            onClick={() => setShowOptions(false)}
-            className="flex items-center gap-3 px-4 py-2 hover:bg-green-50 rounded-lg transition-colors w-full mt-1"
-          >
-            <span className="w-2 h-2 bg-emerald-400 rounded-full"></span>
-            <div className="text-left">
-              <span className="block text-sm font-medium text-gray-700">Backup Line</span>
-              <span className="block text-[10px] text-gray-400">{import.meta.env.VITE_WHATSAPP_BACKUP}</span>
-            </div>
-          </a>
-        </div>
-      )}
-
-      {/* Main Button */}
-      <button
-        onClick={() => setShowOptions(!showOptions)}
-        className="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-xl transition-all duration-300 hover:scale-110 flex items-center justify-center group relative"
-        aria-label="Chat on WhatsApp"
-      >
-        <MessageCircle className="w-7 h-7" />
-        {!showOptions && (
-          <span className="absolute -top-1 -right-1 flex h-3 w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-          </span>
-        )}
-      </button>
-    </div>
+    <a
+      href={whatsappLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-xl transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+      aria-label="Chat on WhatsApp"
+    >
+      <MessageCircle className="w-7 h-7" />
+      
+      {/* Pulsing notification dot */}
+      <span className="absolute -top-1 -right-1 flex h-3 w-3">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+        <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+      </span>
+    </a>
   );
 }
+
 
 function Footer() {
   return (
