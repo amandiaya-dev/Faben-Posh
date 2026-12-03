@@ -6,7 +6,7 @@ export default function About() {
     <div className="max-w-5xl mx-auto px-4 py-12">
       {/* Hero */}
       <div className="text-center mb-12">
-        <img src="/logo.png" alt="Faben Posh Ventures" className="h-24 w-auto mx-auto mb-6" />
+        <img src="/logo.jpeg" alt="Faben Posh Ventures" className="h-24 w-auto mx-auto mb-6" />
         <h1 className="text-4xl font-bold text-gray-900 mb-4">About Faben Posh Ventures</h1>
         <p className="text-xl text-brand-600 italic max-w-2xl mx-auto">
           "Home of quality and affordable African print and many more."

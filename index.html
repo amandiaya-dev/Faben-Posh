@@ -1,52 +1,57 @@
 <!doctype html>
 <html lang="en">
   <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/logo.jpeg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <!-- Primary Meta Tags -->
-  <title>Faben Posh Ventures | Home of Quality African Prints</title>
-  <meta name="title" content="Faben Posh Ventures | Home of Quality African Prints" />
-  <meta name="description" content="Premium Kente, GTP, Ankara, and custom-tailored wear. Delivered to your doorstep or available at our Bortianor store." />
+    <meta charset="UTF-8" />
+    
+    <!-- FIX 1: Changed type to "image/jpeg" to match your .jpeg file -->
+    <link rel="icon" type="image/jpeg" href="/logo.jpeg" /> 
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Faben Posh Ventures | Home of Quality African Prints</title>
+    <meta name="title" content="Faben Posh Ventures | Home of Quality African Prints" />
+    <meta name="description" content="Premium Kente, GTP, Ankara, and custom-tailored wear. Delivered to your doorstep or available at our Bortianor store." />
 
-  <!-- Open Graph / Facebook / WhatsApp -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://fabenposh.com/" />
-  <meta property="og:title" content="Faben Posh Ventures" />
-  <meta property="og:description" content="Home of quality and affordable African print and many more." />
-  <meta property="og:image" content="/logo.jpeg" />
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fabenposh.com/" />
+    <meta property="og:title" content="Faben Posh Ventures" />
+    <meta property="og:description" content="Home of quality and affordable African print and many more." />
+    
+    <!-- FIX 2: WhatsApp & Facebook REQUIRE the full URL. They cannot read "/logo.jpeg" -->
+    <meta property="og:image" content="https://fabenposh.com/logo.jpeg" /> 
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://fabenposh.com/" />
-  <meta property="twitter:title" content="Faben Posh Ventures" />
-  <meta property="twitter:description" content="Home of quality and affordable African print and many more." />
-  <meta property="twitter:image" content="/logo.jpeg" />
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://fabenposh.com/" />
+    <meta property="twitter:title" content="Faben Posh Ventures" />
+    <meta property="twitter:description" content="Home of quality and affordable African print and many more." />
+    
+    <!-- FIX 3: Twitter also requires the full URL -->
+    <meta property="twitter:image" content="https://fabenposh.com/logo.jpeg" /> 
 
- <meta name="google-site-verification" content="vQ4MCwLPq84d1sDE0R8yXoCQ1uZ5_M5nizbaAyCRJlw" />
+    <meta name="google-site-verification" content="vQ4MCwLPq84d1sDE0R8yXoCQ1uZ5_M5nizbaAyCRJlw" />
+    <link rel="canonical" href="https://fabenposh.com/" />
 
-  <link rel="canonical" href="https://fabenposh.com/" />
-
-  <!-- 4. Brand & Store Schema for Google -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Store",
-    "name": "Fabenposh",
-    "alternateName": "Fabenposh Shop",
-    "url": "https://fabenposh.com",
-    "logo": "https://fabenposh.com/logo.jpeg",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Accra",
-      "addressCountry": "GH"
+    <!-- 4. Brand & Store Schema for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ClothingStore",
+      "name": "Faben Posh Ventures",
+      "url": "https://fabenposh.com",
+      "logo": "https://fabenposh.com/logo.jpeg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bortianor, Accra",
+        "addressCountry": "GH"
+      }
     }
-  }
-  </script>
- 
-</head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

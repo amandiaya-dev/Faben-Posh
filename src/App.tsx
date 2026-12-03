@@ -25,7 +25,7 @@ function Navbar() {
         {/* Logo Area - Fixed size prevents layout shifts */}
         <Link to="/" className="flex-shrink-0 flex items-center">
           <img 
-            src="/logo.png" 
+            src="/logo.jpeg" 
             alt="Faben Posh Ventures" 
             className="h-12 w-auto object-contain" 
           />
@@ -87,7 +87,7 @@ function Footer() {
       <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
         {/* Brand & Motto */}
         <div>
-          <img src="/logo.png" alt="Faben Posh Ventures" className="h-12 w-auto mb-4 bg-white p-2 rounded" />
+          <img src="/logo.jpeg" alt="Faben Posh Ventures" className="h-12 w-auto mb-4 bg-white p-2 rounded" />
           <p className="text-sm italic text-brand-100">"Home of quality and affordable African print and many more."</p>
         </div>
 
