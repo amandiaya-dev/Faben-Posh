@@ -24,7 +24,7 @@ function LocationSection() {
             <div className="pt-4 border-t border-gray-100 space-y-3">
               <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Contact Us</h4>
               <a href={`https://wa.me/${import.meta.env.VITE_WHATSAPP_PRIMARY}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-gray-700 hover:text-green-600 transition-colors text-sm font-medium"><div className="bg-green-100 p-2 rounded-full"><MessageCircle className="w-4 h-4 text-green-600" /></div><span>WhatsApp: {import.meta.env.VITE_WHATSAPP_PRIMARY}</span></a>
-              <a href={`tel:${import.meta.env.VITE_WHATSAPP_BACKUP}`} className="flex items-center gap-3 text-gray-700 hover:text-blue-600 transition-colors text-sm font-medium"><div className="bg-blue-100 p-2 rounded-full"><Phone className="w-4 h-4 text-blue-600" /></div><span>Hotline: {import.meta.env.VITE_WHATSAPP_BACKUP}</span></a>
+              <a href={`tel:${import.meta.env.VITE_HOTLINE}`} className="flex items-center gap-3 text-gray-700 hover:text-blue-600 transition-colors text-sm font-medium"><div className="bg-blue-100 p-2 rounded-full"><Phone className="w-4 h-4 text-blue-600" /></div><span>Hotline: {import.meta.env.VITE_HOTLINE}</span></a>
             </div>
           </div>
         </div>
