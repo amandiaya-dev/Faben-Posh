@@ -1,44 +1,24 @@
-import { useState } from 'react';
-import ProductCard from '../components/ProductCard';
-import { categories } from '../data/mockData';
-import { useProducts } from '../context/useProducts';
+import { Link } from 'react-router-dom'
+import { useProducts } from '../hooks/useProducts'
 
 export default function Shop() {
-  const { products } = useProducts();
-  const [selectedCategory, setSelectedCategory] = useState('all');
-
-  const filteredProducts = selectedCategory === 'all'
-    ? products
-    : products.filter(p => p.category_id === selectedCategory);
-
+  const { products, loading } = useProducts()
+  if (loading) return <div className="p-10 text-center">Loading shop...</div>
   return (
-    <section className="py-16 px-4 max-w-7xl mx-auto">
-      <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Our Collection</h2>
-      <div className="flex flex-wrap justify-center gap-2 mb-10">
-        {categories.map(cat => (
-          <button
-            key={cat.id}
-            onClick={() => setSelectedCategory(cat.id)}
-            className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-              selectedCategory === cat.id
-                ? 'bg-brand-600 text-white shadow-md'
-                : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
-            }`}
-          >
-            {cat.name}
-          </button>
+    <div className="max-w-7xl mx-auto px-4 py-12">
+      <h1 className="text-3xl font-bold mb-8 text-center">Our Authentic Fabrics</h1>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {products.map((product) => (
+          <Link to={`/product/${product.id}`} key={product.id} className="bg-white rounded-xl shadow-sm border overflow-hidden hover:shadow-md transition-shadow">
+            <img src={product.image_url} alt={product.name} className="w-full h-64 object-cover" />
+            <div className="p-4">
+              <h3 className="font-bold text-lg">{product.name}</h3>
+              <p className="text-brand-600 font-bold mt-2">GHS {product.price} / {product.unit}</p>
+              {!product.in_stock && <span className="text-xs bg-red-100 text-red-700 px-2 py-1 rounded mt-2 inline-block">Sold Out</span>}
+            </div>
+          </Link>
         ))}
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-        {filteredProducts.map(product => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
-      {filteredProducts.length === 0 && (
-        <div className="col-span-full text-center py-12 text-gray-500">
-          No products found in this category.
-        </div>
-      )}
-    </section>
-  );
+    </div>
+  )
 }

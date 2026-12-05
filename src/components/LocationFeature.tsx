@@ -1,77 +1,77 @@
-import { MapPin, Clock, Phone, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, MessageCircle } from 'lucide-react';
 
 export default function LocationFeature() {
-  const location = import.meta.env.VITE_STORE_LOCATION || 'Bortianor, Accra, Ghana';
-  const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.5!2d-0.3!3d5.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sBortianor!5e0!3m2!1sen!2sgh!4v1690000000000!5m2!1sen!2sgh";
-
   return (
-    <section id="location" className="py-16 bg-gray-100">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold text-gray-900">Visit Our Store</h2>
-          <p className="mt-2 text-gray-600">Feel the texture of our premium fabrics in person.</p>
+    <section id="location" className="py-20 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">Visit Our Store</h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Come feel the texture of our premium fabrics in person, or reach out to us directly.
+          </p>
         </div>
-        <div className="grid md:grid-cols-2 gap-8 items-start">
-          <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-200 space-y-6">
-            <div className="flex items-start gap-4">
-              <div className="bg-brand-100 p-3 rounded-full text-brand-600 shrink-0">
-                <MapPin className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 text-lg">Address</h3>
-                <p className="text-gray-600 mt-1">{location}</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-4">
-              <div className="bg-brand-100 p-3 rounded-full text-brand-600 shrink-0">
-                <Clock className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 text-lg">Opening Hours</h3>
-                <p className="text-gray-600 mt-1">Mon - Sat: 8:00 AM - 6:00 PM<br />Sun: 12:00 PM - 5:00 PM</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-4">
-            <div className="bg-brand-100 p-3 rounded-full text-brand-600 shrink-0">
-           <Phone className="w-6 h-6" />
-              </div>
-            <div>
-         <h3 className="font-semibold text-gray-900 text-lg">Contact Us</h3>
-                   <div className="mt-2 space-y-2">
-            {/* WhatsApp Link */}
-            <a 
-              href={`https://wa.me/${import.meta.env.VITE_WHATSAPP_PRIMARY}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-gray-600 hover:text-green-600 transition-colors text-sm font-medium"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp: {import.meta.env.VITE_WHATSAPP_PRIMARY}</span>
-            </a>
-            
-            {/* Hotline Link */}
-            <a 
-              href={`tel:${import.meta.env.VITE_WHATSAPP_BACKUP}`}
-              className="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors text-sm font-medium"
-            >
-              <Phone className="w-4 h-4" />
-              <span>Hotline: {import.meta.env.VITE_HOTLINE}</span>
-            </a>
-          </div>
-    </div>
 
-  </div>
-</div>
-          <div className="rounded-xl overflow-hidden shadow-sm border border-gray-200 h-80 md:h-[400px] w-full bg-gray-200">
+        <div className="grid md:grid-cols-2 gap-8 items-start bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          
+          {/* Google Map Embed */}
+          <div className="rounded-xl overflow-hidden shadow-md border border-gray-200 h-80 w-full">
             <iframe
-              src={mapEmbedUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
+              title="Faben Posh Ventures Location"
+              src="https://maps.google.com/maps?q=Bortianor,Accra,Ghana&z=14&output=embed"
+              className="w-full h-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
+            />
+          </div>
+
+          {/* Address & Contact Info */}
+          <div className="space-y-6 py-4">
+            <div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Find Us</h3>
+              <p className="text-gray-600 flex items-start gap-3 text-base">
+                <MapPin className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
+                <span>Bortianor, Accra, Ghana</span>
+              </p>
+              <p className="text-sm text-gray-500 mt-1 ml-8">Mon - Sat: 8:00 AM - 6:00 PM</p>
+            </div>
+
+            <a
+              href="https://maps.google.com/maps?q=Bortianor,Accra,Ghana"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors shadow-sm"
+            >
+              <MapPin className="w-4 h-4" />
+              Get Directions
+            </a>
+
+            <div className="pt-4 border-t border-gray-100 space-y-3">
+              <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Contact Us</h4>
+              
+              {/* WhatsApp Link */}
+              <a 
+                href={`https://wa.me/${import.meta.env.VITE_WHATSAPP_PRIMARY}`}
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-gray-700 hover:text-green-600 transition-colors text-sm font-medium group"
+              >
+                <div className="bg-green-100 p-2 rounded-full group-hover:bg-green-200 transition-colors">
+                  <MessageCircle className="w-4 h-4 text-green-600" />
+                </div>
+                <span>WhatsApp: {import.meta.env.VITE_WHATSAPP_PRIMARY}</span>
+              </a>
+              
+              {/* Hotline Link */}
+              <a 
+                href={`tel:${import.meta.env.VITE_WHATSAPP_BACKUP}`}
+                className="flex items-center gap-3 text-gray-700 hover:text-blue-600 transition-colors text-sm font-medium group"
+              >
+                <div className="bg-blue-100 p-2 rounded-full group-hover:bg-blue-200 transition-colors">
+                  <Phone className="w-4 h-4 text-blue-600" />
+                </div>
+                <span>Hotline: {import.meta.env.VITE_WHATSAPP_BACKUP}</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

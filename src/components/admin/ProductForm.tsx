@@ -1,211 +1,97 @@
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { useProducts } from '../../context/useProducts';
-import { categories } from '../../data/mockData';
-import type { Product } from '../../types';
-import { Upload, X, Image as ImageIcon } from 'lucide-react';
+import { useState, type FormEvent, type ChangeEvent } from 'react'
+import { useProducts } from '../../hooks/useProducts'
+import type { Product } from '../../context/ProductContext'
 
-export default function ProductForm() {
-  const { id } = useParams();
-  const isEditing = Boolean(id);
-  const { products, addProduct, updateProduct } = useProducts();
-  const navigate = useNavigate();
+interface ProductFormProps {
+  productToEdit?: Product | null
+  onClose?: () => void
+}
 
-  const existingProduct = isEditing ? products.find(p => p.id === id) : null;
+export default function ProductForm({ productToEdit, onClose = () => {} }: ProductFormProps) {
+  const { addProduct, updateProduct } = useProducts()
+  const [name, setName] = useState(productToEdit?.name || '')
+  const [description, setDescription] = useState(productToEdit?.description || '')
+  const [price, setPrice] = useState(productToEdit?.price.toString() || '')
+  const [unit, setUnit] = useState(productToEdit?.unit || 'Piece')
+  const [category, setCategory] = useState(productToEdit?.category || '')
+  const [imageFile, setImageFile] = useState<File | null>(null)
+  const [inStock, setInStock] = useState(productToEdit?.in_stock ?? true)
+  const [loading, setLoading] = useState(false)
 
-  // Initialize all state directly from existingProduct (no useEffect needed)
-  const [name, setName] = useState(existingProduct?.name || '');
-  const [slug, setSlug] = useState(existingProduct?.slug || '');
-  const [description, setDescription] = useState(existingProduct?.description || '');
-  const [price, setPrice] = useState(existingProduct?.price.toString() || '');
-  const [unit, setUnit] = useState(existingProduct?.unit || 'piece');
-  const [category_id, setCategoryId] = useState(existingProduct?.category_id || '1');
-  const [colours, setColours] = useState(existingProduct?.colours.join(', ') || '');
-  const [image, setImage] = useState(existingProduct?.image || '');
-  const [in_stock, setInStock] = useState(existingProduct?.in_stock ?? true);
-  
-  const [imagePreview, setImagePreview] = useState<string>(existingProduct?.image || '');
-  const [imageError, setImageError] = useState<string>('');
-
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (!file.type.startsWith('image/')) {
-      setImageError('Please select a valid image file (JPG, PNG, WebP).');
-      return;
-    }
-
-    if (file.size > 500 * 1024) {
-      setImageError('Image is too large. Please choose an image under 500KB.');
-      return;
-    }
-
-    setImageError('');
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const base64String = reader.result as string;
-      setImage(base64String);
-      setImagePreview(base64String);
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const clearImage = () => {
-    setImage('');
-    setImagePreview('');
-    setImageError('');
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!image) {
-      setImageError('Please upload an image or provide an image URL.');
-      return;
-    }
-
-    const productData: Omit<Product, 'id'> = {
-      name,
-      slug: slug || name.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, ''),
-      description,
-      price: parseFloat(price),
-      unit,
-      category_id,
-      colours: colours.split(',').map(c => c.trim()).filter(Boolean),
-      image,
-      in_stock,
-    };
-
-    if (isEditing && existingProduct) {
-      updateProduct(existingProduct.id, productData);
-    } else {
-      addProduct(productData);
-    }
-
-    navigate('/admin/dashboard');
-  };
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    const data = { name, description, price: parseFloat(price), unit, category, image_url: productToEdit?.image_url || '', in_stock: inStock }
+    try {
+      if (productToEdit) await updateProduct(productToEdit.id, data, imageFile)
+      else await addProduct(data, imageFile)
+      onClose()
+    } catch (err) { console.error(err) } finally { setLoading(false) }
+  }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">{isEditing ? 'Edit Product' : 'Add New Product'}</h1>
+    <form onSubmit={handleSubmit} className="space-y-4 bg-white p-6 rounded-xl shadow-md">
+      <input type="text" required value={name} onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)} placeholder="Product Name" className="w-full p-2 border rounded" />
       
-      <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 space-y-6">
-        
-        {/* Image Upload Section */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Product Image</label>
-          <div className="flex items-start gap-6">
-            {/* Image Preview */}
-            <div className="relative w-32 h-32 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden shrink-0">
-              {imagePreview ? (
-                <>
-                  <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
-                  <button
-                    type="button"
-                    onClick={clearImage}
-                    className="absolute top-1 right-1 bg-red-500 text-white p-1 rounded-full hover:bg-red-600 transition-colors"
-                  >
-                    <X className="w-3 h-3" />
-                  </button>
-                </>
-              ) : (
-                <ImageIcon className="w-8 h-8 text-gray-400" />
-              )}
-            </div>
+      <textarea required value={description} onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setDescription(e.target.value)} placeholder="Description" className="w-full p-2 border rounded" />
+      
+      <div className="grid grid-cols-2 gap-4">
+        <input type="number" required value={price} onChange={(e: ChangeEvent<HTMLInputElement>) => setPrice(e.target.value)} placeholder="Price (GHS)" className="w-full p-2 border rounded" />
+        <select value={unit} onChange={(e: ChangeEvent<HTMLSelectElement>) => setUnit(e.target.value)} className="w-full p-2 border rounded">
+          <option value="Piece">Piece</option>
+          <option value="Yard">Yard</option>
+          <option value="Meter">Meter</option>
+          <option value="Item">Item</option>
+        </select>
+      </div>
 
-            {/* Upload Controls */}
-            <div className="flex-1 space-y-3">
-              <label className="flex items-center gap-2 px-4 py-2 bg-brand-50 text-brand-700 border border-brand-200 rounded-lg cursor-pointer hover:bg-brand-100 transition-colors w-fit">
-                <Upload className="w-4 h-4" />
-                <span className="text-sm font-medium">Choose Image</span>
-                <input 
-                  type="file" 
-                  accept="image/*" 
-                  onChange={handleImageUpload} 
-                  className="hidden" 
-                />
-              </label>
-              <p className="text-xs text-gray-500">Max size: 500KB. Formats: JPG, PNG, WebP.</p>
-              {imageError && <p className="text-sm text-red-600">{imageError}</p>}
-              
-              {/* Fallback URL Input */}
-              <div className="pt-2 border-t border-gray-100">
-                <p className="text-xs text-gray-500 mb-1">Or paste an image URL:</p>
-                <input 
-                  type="url" 
-                  value={image.startsWith('data:') ? '' : image} 
-                  onChange={(e) => {
-                    setImage(e.target.value);
-                    setImagePreview(e.target.value);
-                    setImageError('');
-                  }} 
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none" 
-                  placeholder="https://example.com/image.jpg" 
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* ✅ UPDATED: Category Dropdown with all your specific fabrics */}
+      <select required value={category} onChange={(e: ChangeEvent<HTMLSelectElement>) => setCategory(e.target.value)} className="w-full p-2 border rounded bg-white">
+        <option value="" disabled>Select a Category</option>
+        <option value="Hitarget">Hitarget</option>
+        <option value="Hillantex">Hillantex</option>
+        <option value="Pro Holland">Pro Holland</option>
+        <option value="Super Royal Satin">Super Royal Satin</option>
+        <option value="VIP Gold">VIP Gold</option>
+        <option value="ABC">ABC</option>
+        <option value="GTP Adepa Premium">GTP Adepa Premium</option>
+        <option value="GTP Adepa Dumas">GTP Adepa Dumas</option>
+        <option value="GTP Ohemaa">GTP Ohemaa</option>
+        <option value="Woodin">Woodin</option>
+        <option value="Plain Woodin">Plain Woodin</option>
+        <option value="Kaftan Woodin">Kaftan Woodin</option>
+        <option value="Holland Vlisco">Holland Vlisco</option>
+        <option value="Adire">Adire</option>
+        <option value="Ashoke">Ashoke</option>
+        <option value="North Kente">North Kente</option>
+        <option value="Ashante Kente">Ashante Kente</option>
+        <option value="Super Wax Stones">Super Wax Stones</option>
+        <option value="Supreme Bazin Diamond">Supreme Bazin Diamond</option>
+        <option value="Supreme Osikani">Supreme Osikani</option>
+        <option value="Anningtex">Anningtex</option>
+        <option value="Exclusive Obama">Exclusive Obama</option>
+        <option value="President">President</option>
+        <option value="Necklaces">Necklaces</option>
+        <option value="Ahenema">Ahenema</option>
+        <option value="Chiganvy">Chiganvy</option>
+        <option value="Sonna Seersucker Gold">Sonna Seersucker Gold</option>
+      </select>
 
-        <div className="grid md:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Product Name *</label>
-            <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none" required />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">URL Slug</label>
-            <input type="text" value={slug} onChange={(e) => setSlug(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none" placeholder="auto-generated if empty" />
-          </div>
-        </div>
+      <input type="file" accept="image/*" onChange={(e: ChangeEvent<HTMLInputElement>) => setImageFile(e.target.files?.[0] || null)} className="w-full p-2 border rounded" />
+      
+      <label className="flex items-center gap-2">
+        <input type="checkbox" checked={inStock} onChange={(e: ChangeEvent<HTMLInputElement>) => setInStock(e.target.checked)} className="w-4 h-4" /> 
+        <span>In Stock</span>
+      </label>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Description *</label>
-          <textarea value={description} onChange={(e) => setDescription(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none h-24" required />
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Price (GHS) *</label>
-            <input type="number" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none" required />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Unit *</label>
-            <select value={unit} onChange={(e) => setUnit(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none">
-              <option value="piece">Piece</option>
-              <option value="yard">Yard</option>
-              <option value="item">Item</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Category *</label>
-            <select value={category_id} onChange={(e) => setCategoryId(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none">
-              {categories.filter(c => c.id !== 'all').map(cat => (
-                <option key={cat.id} value={cat.id}>{cat.name}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Colours (comma separated)</label>
-          <input type="text" value={colours} onChange={(e) => setColours(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none" placeholder="e.g., Red, Blue, Gold" />
-        </div>
-
-        <div className="flex items-center gap-2">
-          <input type="checkbox" id="in_stock" checked={in_stock} onChange={(e) => setInStock(e.target.checked)} className="w-4 h-4 text-brand-600 rounded focus:ring-brand-500" />
-          <label htmlFor="in_stock" className="text-sm font-medium text-gray-700">In Stock</label>
-        </div>
-
-        <div className="flex gap-3 pt-4 border-t border-gray-100">
-          <button type="submit" className="bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 px-6 rounded-lg transition-colors">
-            {isEditing ? 'Save Changes' : 'Add Product'}
-          </button>
-          <button type="button" onClick={() => navigate('/admin/dashboard')} className="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-2.5 px-6 rounded-lg transition-colors">
-            Cancel
-          </button>
-        </div>
-      </form>
-    </div>
-  );
+      <div className="flex gap-4">
+        <button type="submit" disabled={loading} className="bg-green-600 text-white px-6 py-2 rounded font-bold hover:bg-green-700 transition-colors">
+          {loading ? 'Saving...' : 'Save Product'}
+        </button>
+        <button type="button" onClick={onClose} className="bg-gray-500 text-white px-6 py-2 rounded font-bold hover:bg-gray-600 transition-colors">
+          Cancel
+        </button>
+      </div>
+    </form>
+  )
 }
