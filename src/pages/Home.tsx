@@ -41,7 +41,7 @@ export default function Home() {
     <div>
       <section 
         id="home" 
-        className="relative w-full min-h-[80vh] flex items-end justify-center pb-12 overflow-hidden bg-black"
+        className="relative w-full min-h-[80vh] flex items-end justify-center pb-0 overflow-hidden bg-black"
       >
         <img
           src="/hero.jpeg"
