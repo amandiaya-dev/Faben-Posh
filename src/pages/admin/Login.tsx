@@ -32,11 +32,33 @@ export default function Login() {
         <h1 className="text-3xl font-bold text-gray-900 text-center mb-6">Admin Login</h1>
         {error && <div className="bg-red-50 text-red-600 p-3 rounded-lg mb-4 text-sm">{error}</div>}
         <form onSubmit={handleSubmit} className="space-y-4">
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="w-full p-3 border rounded-lg" />
-          <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" className="w-full p-3 border rounded-lg" />
-          <button type="submit" disabled={loading} className="w-full bg-brand-600 text-white p-3 rounded-lg font-bold disabled:opacity-50">{loading ? 'Signing in...' : 'Sign In'}</button>
+          <input 
+            type="email" 
+            required 
+            value={email} 
+            onChange={(e) => setEmail(e.target.value)} 
+            placeholder="Email" 
+            className="w-full p-3 border rounded-lg" 
+          />
+          <input 
+            type="password" 
+            required 
+            value={password} 
+            onChange={(e) => setPassword(e.target.value)} 
+            placeholder="Password" 
+            className="w-full p-3 border rounded-lg" 
+          />
+          <button 
+            type="submit" 
+            disabled={loading} 
+            className="w-full bg-brand-600 text-white p-3 rounded-lg font-bold disabled:opacity-50"
+          >
+            {loading ? 'Signing in...' : 'Sign In'}
+          </button>
         </form>
-        <div className="mt-4 text-center"><Link to="/" className="text-sm text-gray-500">← Back to Home</Link></div>
+        <div className="mt-4 text-center">
+          <Link to="/" className="text-sm text-gray-500">← Back to Home</Link>
+        </div>
       </div>
     </div>
   );
